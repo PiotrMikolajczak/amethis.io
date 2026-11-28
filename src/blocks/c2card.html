@@ -1,4 +1,4 @@
-    <div class="c2 reveal">
+    <div class="c2">
       <div class="c2-text">
         <span class="k">{{c2_k}}</span>
         <h3>{{c2_h}}</h3>
@@ -6,9 +6,10 @@
         <ul class="c2-legend">
           <li><i class="ev"></i>{{c2_l1}}</li><li><i class="tr"></i>{{c2_l2}}</li><li><i class="ai"></i>{{c2_l3}}</li><li><i class="sh"></i>{{c2_l4}}</li><li><i class="dr"></i>{{c2_l5}}</li>
         </ul>
+        <button class="anim-btn" type="button" data-anim="toggle" aria-controls="c2-live" aria-pressed="false" data-play="{{anim_play}}" data-pause="{{anim_pause}}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.5h3v9H2ZM7 1.5h3v9H7Z"/></svg><span>{{anim_pause}}</span></button>
       </div>
       <div class="c2-map" role="img" aria-label="{{c2_alt}}">
-        <svg viewBox="0 0 560 340" aria-hidden="true">
+        <svg viewBox="0 0 560 340" id="c2-live" aria-hidden="true">
           <style>
             .c2t { font: 600 10.5px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f0f0f2; }
             .c2s { font: 500 9.5px 'JetBrains Mono', ui-monospace, Menlo, monospace; fill: #b8b8bf; }
@@ -50,11 +51,13 @@
 
           <!-- object card -->
           <g transform="translate(24 132)">
-            <rect width="200" height="64" rx="10" fill="#15131c" fill-opacity=".95" stroke="#2f6f54"/>
+            <rect width="232" height="64" rx="10" fill="#15131c" fill-opacity=".95" stroke="#2f6f54"/>
             <text class="c2t" x="12" y="20">{{c2_card_h}}</text>
             <text class="c2s" x="12" y="37">{{c2_card_p}}</text>
             <text class="c2a" x="12" y="54">{{c2_card_a}}</text>
           </g>
+          <!-- every figure on this map belongs to an invented example -->
+          <text class="c2s" x="546" y="22" text-anchor="end">{{illus_tag}}</text>
           <rect x="1" y="1" width="558" height="338" rx="13" fill="none" stroke="#3a3550"/>
         </svg>
       </div>

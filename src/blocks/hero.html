@@ -4,22 +4,24 @@
     <div>
       <span class="eyebrow"><span class="dot"></span>{{hero_eyebrow}}</span>
       <h1>{{hero_h1}} <span class="grad">{{hero_h1_grad}}</span></h1>
-      <p class="tagline">{{hero_tag}}</p>
+      <p class="tagline">{{hero_subtitle}}</p>
       <p class="lede">{{hero_lede}}</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#contact">{{hero_cta1}}
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        <a class="btn btn-ghost" href="#proof">{{hero_cta2}}</a>
-        <a class="btn btn-ghost" href="{{how_pdf_href}}" download>{{hero_cta3}}</a>
+        <a class="btn btn-primary" href="#contact">{{hero_cta1}}</a>
+      </div>
+      <div class="cta-row cta-docs">
+        <a class="btn btn-ghost" href="{{how_pdf_href}}" target="_blank" rel="noopener">{{hero_cta3}}</a>
+        <a class="btn btn-ghost" href="{{next_pdf_href}}" target="_blank" rel="noopener">{{hero_cta4}}</a>{{shots_btn}}
       </div>
       <ul class="benefits">
-        <li>{{ben1}}</li><li>{{ben2}}</li><li>{{ben3}}</li>
+        <li>{{ben1}}</li><li>{{ben2}}</li><li>{{ben3}}</li><li>{{ben4}}</li>
       </ul>
-      <p class="proofline"><a href="#proof">{{hero_proofline}}</a></p>
+      <p class="proofline"><a href="{{lp}}proof/">{{hero_proofline}}</a></p>
     </div>
 
+    <div class="scene-col">
     <div class="scene" role="img" aria-label="{{scene_alt}}">
-      <svg class="world" viewBox="0 -26 600 586" aria-hidden="true">
+      <svg class="world" id="hero-flow" viewBox="0 -26 600 586" aria-hidden="true">
         <style>
         .world .g-cap { font: 600 10.5px 'JetBrains Mono', ui-monospace, Menlo, monospace; letter-spacing: .1em; fill: #c4b5fd; }
         .world .g-req { font: 500 12.5px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f0f0f2; }
@@ -40,7 +42,7 @@
         <g transform="translate(82 4)" fill="none" stroke="#c4b5fd" stroke-width="1.4" stroke-linecap="round"><path d="M2 1h8l4 4v10H2Z"/><path d="M5 9h6M5 12h4"/></g>
         <text class="g-cap" x="104" y="16">{{g_req_cap}}</text>
         <text class="g-req" x="82" y="44">{{g_req1}}</text>
-        <text class="g-req" x="82" y="66">{{g_req2}}<tspan class="caret" fill="#a78bfa">▍</tspan></text>
+        <text class="g-req" x="82" y="66">{{g_req2}}<tspan fill="#a78bfa">▍<animate attributeName="opacity" values="1;0" dur="0.5s" calcMode="discrete" repeatCount="5" fill="freeze"/></tspan></text>
 
         <!-- digital twin: a shadow copy of the running system, offset up and right like the twin icon -->
         <rect x="36" y="120" width="560" height="284" rx="22" fill="#8b5cf6" fill-opacity=".07" stroke="#6a5da8" stroke-opacity=".75" stroke-width="1.1" stroke-dasharray="4 4"/>
@@ -85,7 +87,7 @@
           <text class="g-sub" x="227" y="390" text-anchor="middle">{{g_s2s}}</text>
         </g>
         <g>
-          <circle class="hil-ring" cx="373" cy="330" r="24" fill="none" stroke="#e9b96a"/>
+          <circle cx="373" cy="330" r="24" fill="none" stroke="#e9b96a" opacity="0"><animate attributeName="r" values="24;38" begin="2.1s" dur="0.75s" repeatCount="2"/><animate attributeName="opacity" values=".7;0" begin="2.1s" dur="0.75s" repeatCount="2"/></circle>
           <circle cx="373" cy="330" r="24" fill="#15131c" stroke="#e9b96a"/>
           <g transform="translate(362 318)" fill="none" stroke="#f3d7a5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="6" r="4.5"/><path d="M1 22c1.2-4.6 4.2-7 8-7 1.8 0 3.4.5 4.7 1.6"/><path d="m14 20 2.5 2.5L22 17"/></g>
           <text class="g-step" x="373" y="374" text-anchor="middle">{{g_s3}}</text>
@@ -93,7 +95,7 @@
           <g opacity="0">
             <rect x="313" y="278" width="120" height="22" rx="11" fill="#3a2c17" stroke="#e9b96a" stroke-opacity=".6"/>
             <text x="373" y="293" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#e9b96a">{{g_wait}}</text>
-            <animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.38;.42;.70;.74;1"/>
+            <animate attributeName="opacity" dur="5s" fill="freeze" values="0;0;1;1;0;0" keyTimes="0;.38;.42;.70;.74;1"/>
           </g>
         </g>
         <g>
@@ -104,11 +106,11 @@
           <g opacity="0">
             <circle cx="542" cy="306" r="10" fill="#173b30" stroke="#34d399"/>
             <path d="m537 306 3.5 3.5 6.5-7" stroke="#6ee7b7" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;.96;.97;.995;1"/>
+            <animate attributeName="opacity" dur="5s" fill="freeze" values="0;0;1" keyTimes="0;.96;1"/>
           </g>
         </g>
         <circle r="10" fill="url(#g-token)">
-          <animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0.667;0.667;1" keyTimes="0;0.4;0.72;1"><mpath href="#lane"/></animateMotion>
+          <animateMotion dur="5s" fill="freeze" calcMode="linear" keyPoints="0;0.667;0.667;1" keyTimes="0;0.4;0.72;1"><mpath href="#lane"/></animateMotion>
         </circle>
 
         <!-- governance on the frame -->
@@ -135,6 +137,8 @@
         <text class="g-sub" x="328" y="518">{{g_twin_p1}}</text>
         <text class="g-sub" x="328" y="532">{{g_twin_p2}}</text>
       </svg>
+    </div>
+    <button class="anim-btn" type="button" data-anim="replay" aria-controls="hero-flow"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.5v9l8-4.5Z"/></svg>{{anim_replay}}</button>
     </div>
   </div>
 </section>

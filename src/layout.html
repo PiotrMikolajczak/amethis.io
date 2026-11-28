@@ -49,6 +49,8 @@
       <li><a href="{{lp}}platform/">{{nav_platform}}</a></li>
       <li><a href="{{lp}}proof/">{{nav_proof}}</a></li>
       <li><a href="{{lp}}trust/">{{nav_trust}}</a></li>
+      <li><a href="{{lp}}implementation/">{{nav_impl}}</a></li>
+      <li><a href="{{lp}}direction/">{{nav_next}}</a></li>
       <li><a href="{{lp}}pricing/">{{nav_pricing}}</a></li>
       <li><a href="{{lp}}partners/">{{nav_partners}}</a></li>
     </ul>
@@ -70,7 +72,7 @@
     <span>{{ft_privacy}}</span>
     <a href="mailto:info@amethis.io">info@amethis.io</a>
     <nav class="foot-links" aria-label="{{ft_nav_label}}">
-      <a href="{{lp}}">{{nav_home}}</a><a href="{{lp}}platform/">{{nav_platform}}</a><a href="{{lp}}proof/">{{nav_proof}}</a><a href="{{lp}}trust/">{{nav_trust}}</a><a href="{{lp}}governance/">{{nav_governance}}</a><a href="{{lp}}solutions/operational-awareness/">{{nav_opaw}}</a><a href="{{lp}}pricing/">{{nav_pricing}}</a><a href="{{lp}}partners/">{{nav_partners}}</a><a href="{{lp}}legal/">{{ft_legal}}</a>
+      <a href="{{lp}}">{{nav_home}}</a><a href="{{lp}}platform/">{{nav_platform}}</a><a href="{{lp}}proof/">{{nav_proof}}</a><a href="{{lp}}trust/">{{nav_trust}}</a><a href="{{lp}}implementation/">{{nav_impl}}</a><a href="{{lp}}direction/">{{nav_next}}</a><a href="{{lp}}governance/">{{nav_governance}}</a><a href="{{lp}}solutions/operational-awareness/">{{nav_opaw}}</a><a href="{{lp}}pricing/">{{nav_pricing}}</a><a href="{{lp}}partners/">{{nav_partners}}</a><a href="{{lp}}legal/">{{ft_legal}}</a>
     </nav>
   </div>
 </footer>
@@ -129,12 +131,28 @@
         .catch(function () { form.dispatchEvent(new Event('reset')); status.classList.add('err'); status.textContent = form.dataset.err; button.disabled = false; });
     });
   }
-  var els = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  els.forEach(function (e) { io.observe(e); });
+  // SVG motion: the hero flow plays once (under 5 s) and can be replayed; the live map loops and can be paused.
+  // CSS prefers-reduced-motion does not reach SMIL, so reduced motion is applied here: final state, map paused.
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.5v9l8-4.5Z"/></svg>';
+  var PAUSE = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.5h3v9H2ZM7 1.5h3v9H7Z"/></svg>';
+  document.querySelectorAll('.anim-btn').forEach(function (btn) {
+    var svg = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!svg || !svg.pauseAnimations) { btn.hidden = true; return; }
+    if (btn.dataset.anim === 'replay') {
+      if (reduce) { svg.pauseAnimations(); svg.setCurrentTime(10); }
+      btn.addEventListener('click', function () { svg.setCurrentTime(0); svg.unpauseAnimations(); });
+    } else {
+      var label = btn.querySelector('span');
+      var set = function (paused) {
+        if (paused) { svg.pauseAnimations(); } else { svg.unpauseAnimations(); }
+        btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        btn.innerHTML = (paused ? PLAY : PAUSE) + '<span>' + (paused ? btn.dataset.play : btn.dataset.pause) + '</span>';
+      };
+      if (reduce) set(true);
+      btn.addEventListener('click', function () { set(btn.getAttribute('aria-pressed') !== 'true'); });
+    }
+  });
 })();
 </script>
 </body>
