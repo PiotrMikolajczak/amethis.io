@@ -68,6 +68,7 @@ EN = {
     "how_pdf_href": "/assets/docs/amethis-how-we-work-en.pdf",
     "next_pdf_href": "/assets/docs/amethis-direction-en.pdf",
     "shots_pdf_href": "/assets/docs/amethis-what-it-looks-like-en.pdf", "hero_cta5": "What it looks like (PDF)",
+    "board_pdf_href": "/assets/docs/amethis-on-one-page-en.pdf", "cl_board": "To pass on to your board: Amethis on one page (PDF)",
     "how_note": "Why it is both fast and trustworthy: you configure only the business logic – every other mechanism, from permissions and audit to integrations and scaling, comes with the platform. That configuration is versioned and validated before it runs, and there is no code to write or maintain. <b>You see what a change will do before you approve it.</b>",
 
     "one_label": "One platform instead of six",
@@ -399,6 +400,7 @@ PL.update({
     "how_pdf_href": "/assets/docs/amethis-jak-dzialamy-pl.pdf",
     "next_pdf_href": "/assets/docs/amethis-kierunek-pl.pdf",
     "shots_pdf_href": "/assets/docs/amethis-jak-to-wyglada-pl.pdf", "hero_cta5": "Jak to wygląda (PDF)",
+    "board_pdf_href": "/assets/docs/amethis-na-jednej-stronie-pl.pdf", "cl_board": "Do przekazania zarządowi: Amethis na jednej stronie (PDF)",
     "how_note": "Dlaczego to jest jednocześnie szybkie i godne zaufania: konfigurujesz wyłącznie logikę biznesową – wszystkie pozostałe mechanizmy, od uprawnień i audytu po integracje i skalowanie, dostarcza platforma. Ta konfiguracja jest wersjonowana i sprawdzana, zanim zacznie działać, a kodu nie trzeba pisać ani utrzymywać. <b>Skutek zmiany oglądasz, zanim ją zatwierdzisz.</b>",
 
     "one_label": "Jedna platforma zamiast sześciu",
@@ -988,6 +990,10 @@ def main() -> None:
             shots = dist / content["shots_pdf_href"].lstrip("/")
             content["shots_btn"] = (f'\n        <a class="btn btn-ghost" href="{content["shots_pdf_href"]}" target="_blank" '
                                     f'rel="noopener">{content["hero_cta5"]}</a>') if shots.is_file() else ""
+            # The one-page PDF for the board is produced by the backend; until its file is in dist/ the link stays out.
+            board = dist / content["board_pdf_href"].lstrip("/")
+            content["board_link"] = (f'<p class="cl-alt"><a href="{content["board_pdf_href"]}" target="_blank" rel="noopener">'
+                                     f'{content["cl_board"]}</a></p>') if board.is_file() else ""
             # The second proof: one sentence in the home Proof block; /proof/ shows the full estimate section instead.
             content["proof_second"] = f'<p class="note">{content["ps_line"]}</p>' if page == "home" else ""
             content["jsonld"] = structured_data(content, page)
