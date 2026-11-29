@@ -80,11 +80,13 @@
 <script>
 (function () {
   var form = document.getElementById('contact-form');
-  // The contact form is shown expanded. Its spam-protection widget (served from this site) loads on the first
-  // interaction with the form, so a page view alone loads nothing and makes no request beyond this site.
-  var loadWidget = function () {
+  // The contact form starts collapsed behind one button and opens on any #contact link or address.
+  var openBtn = document.querySelector('.cl-open');
+  var openForm = function (focus) {
     var f = document.getElementById('contact-form');
-    if (!f) return;
+    if (!f || f.classList.contains('open')) return;
+    f.classList.add('open');
+    // Spam protection widget: loaded only when the form opens, from this site.
     if (f.dataset.widget && !document.querySelector('script[data-sf-widget]')) {
       var w = document.createElement('script'); w.type = 'module'; w.src = f.dataset.widget; w.setAttribute('data-sf-widget', '');
       document.head.appendChild(w);
@@ -97,11 +99,13 @@
         });
       });
     }
+    if (openBtn) { openBtn.setAttribute('aria-expanded', 'true'); openBtn.hidden = true; }
+    if (focus) { var first = f.querySelector('input[name=name]'); if (first) first.focus({ preventScroll: true }); }
   };
-  if (form) {
-    form.addEventListener('focusin', loadWidget, { once: true });
-    form.addEventListener('pointerdown', loadWidget, { once: true });
-  }
+  if (openBtn) openBtn.addEventListener('click', function () { openForm(true); });
+  document.querySelectorAll('a[href="#contact"]').forEach(function (a) { a.addEventListener('click', function () { openForm(false); }); });
+  if (location.hash === '#contact') openForm(false);
+  window.addEventListener('hashchange', function () { if (location.hash === '#contact') openForm(false); });
   if (form) {
     // Browsers accept addresses like "name@host"; require a real domain and explain the error in the page language.
     var email = form.elements['email'], emailRe = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
