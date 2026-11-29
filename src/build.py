@@ -22,6 +22,9 @@ FORM_ENDPOINT = f"https://api.simplyforms.app/v1/forms/{FORM_ID}"
 # Spam protection: SimplyForms Protection (ALTCHA proof-of-work). The widget script is served from this site
 # (dist/assets/simplyforms-widget.js, MIT, copied from https://api.simplyforms.app/sf/widget.js) and loaded only when
 # the form opens, so pages keep loading nothing from third parties; the browser contacts SimplyForms only on send.
+# Zeeg booking pages, one per language (Zeeg sets the page language per scheduling page).
+# Empty until the operator creates them; while empty, the booking link and its legal sentence stay out.
+BOOKING_URL = {"en": "https://zeeg.me/amethis/introduction", "pl": "https://zeeg.me/amethis/prezentacja"}
 FORM_CHALLENGE = f"https://api.simplyforms.app/sf/challenge?form_id={FORM_ID}"
 
 EN = {
@@ -139,19 +142,20 @@ EN = {
     "cl_cta": "Show us one process",
     "ft_eu": "Made in the European Union",
     "ft_privacy": "This site sets no cookies and loads nothing from third parties.",
-    "cl_open": "Book a free conversation",
+    "cl_book": "Pick a time (45 min)",
+    "cl_form_lead": "You can also leave a few lines, and we will get back to you about a time.",
     "f_email_err": "Please enter a valid e-mail address, e.g. name@organisation.eu.",
     "cl_or": "or write to",
     "f_err": "Sending failed. Please write to info@amethis.io.",
     "f_ok": "Thank you – your message is on its way. We will get back to you shortly.",
     "f_sending": "Sending…",
-    "f_submit": "Book the conversation",
+    "f_submit": "Send",
     "f_note": "We use your details only to reply – no newsletter, no cookies.",
     "cap_label": "I'm not a robot", "cap_verifying": "Verifying…", "cap_verified": "Verified",
     "cap_required": "Verification required.", "cap_wait": "Verifying – please wait.",
     "cap_error": "Verification failed. Try again later.", "cap_expired": "Verification expired. Try again.",
     "f_msg_ph": "A few sentences are enough.",
-    "f_msg": "Which process would you like to change?",
+    "f_msg": "Which process would you like to change? (optional)",
     "f_email": "Work e-mail",
     "f_org": "Organisation",
     "f_name": "Name",
@@ -159,6 +163,7 @@ EN = {
     "lg_ip_p": "Amethis is a brand of its operator. The texts and graphics on this website may not be reproduced without permission. Fonts: Inter, Titillium Web and JetBrains Mono, under the SIL Open Font License.",
     "lg_ip_h": "Trademarks and content",
     "lg_priv_p": "This website sets no cookies, uses no analytics and loads nothing from third parties. It is hosted on GitHub Pages; to deliver the pages, the host processes technical data such as IP addresses. Messages sent through the contact form are relayed to our mailbox by SimplyForms, an EU-based service that does not store them. We use your details only to reply.",
+    "lg_priv_book": " Booking a conversation happens on a separate Zeeg page that opens in a new tab and follows Zeeg's own privacy terms: Zeeg processes the booking details (name, e-mail and organisation) on our behalf under a data processing agreement, on servers in Germany.",
     "lg_priv_h": "Privacy",
     "lg_contact_h": "Contact",
     "lg_op_h": "Operator",
@@ -471,19 +476,20 @@ PL.update({
     "cl_cta": "Pokaż nam jeden proces",
     "ft_eu": "Wyprodukowano w Unii Europejskiej",
     "ft_privacy": "Ta strona nie ustawia ciasteczek i niczego nie pobiera od stron trzecich.",
-    "cl_open": "Umów bezpłatną rozmowę",
+    "cl_book": "Wybierz termin (45 min)",
+    "cl_form_lead": "Możesz też zostawić kilka zdań, a odezwiemy się w sprawie terminu.",
     "f_email_err": "Podaj poprawny adres e-mail, np. imie@organizacja.pl.",
     "cl_or": "albo napisz na",
     "f_err": "Nie udało się wysłać. Napisz proszę na info@amethis.io.",
     "f_ok": "Dziękujemy – wiadomość została wysłana. Wkrótce się odezwiemy.",
     "f_sending": "Wysyłanie…",
-    "f_submit": "Umów rozmowę",
+    "f_submit": "Wyślij",
     "f_note": "Twoje dane wykorzystamy wyłącznie do odpowiedzi – bez newslettera i bez ciasteczek.",
     "cap_label": "Nie jestem robotem", "cap_verifying": "Weryfikacja…", "cap_verified": "Zweryfikowano",
     "cap_required": "Wymagana weryfikacja.", "cap_wait": "Trwa weryfikacja – proszę czekać.",
     "cap_error": "Weryfikacja nie powiodła się. Spróbuj ponownie później.", "cap_expired": "Weryfikacja wygasła. Spróbuj ponownie.",
     "f_msg_ph": "Wystarczy kilka zdań.",
-    "f_msg": "Jaki proces chcesz zmienić?",
+    "f_msg": "Jaki proces chcesz zmienić? (nieobowiązkowo)",
     "f_email": "E-mail służbowy",
     "f_org": "Organizacja",
     "f_name": "Imię i nazwisko",
@@ -491,6 +497,7 @@ PL.update({
     "lg_ip_p": "Amethis jest marką operatora serwisu. Teksty i grafiki z tej strony nie mogą być powielane bez zgody. Fonty: Inter, Titillium Web i JetBrains Mono, na licencji SIL Open Font License.",
     "lg_ip_h": "Znaki i treści",
     "lg_priv_p": "Ta strona nie ustawia ciasteczek, nie używa analityki i niczego nie pobiera od stron trzecich. Jest hostowana w GitHub Pages; aby dostarczyć strony, dostawca hostingu przetwarza dane techniczne, takie jak adresy IP. Wiadomości z formularza kontaktowego przekazuje do naszej skrzynki SimplyForms – usługa działająca w UE, która ich nie przechowuje. Twoje dane wykorzystujemy wyłącznie do odpowiedzi.",
+    "lg_priv_book": " Rezerwacja rozmowy odbywa się na osobnej stronie Zeeg, która otwiera się w nowej karcie i podlega zasadom prywatności Zeeg: dane z rezerwacji (imię i nazwisko, e-mail i organizację) Zeeg przetwarza w naszym imieniu na podstawie umowy powierzenia, na serwerach w Niemczech.",
     "lg_priv_h": "Prywatność",
     "lg_contact_h": "Kontakt",
     "lg_op_h": "Operator",
@@ -994,6 +1001,11 @@ def main() -> None:
             board = dist / content["board_pdf_href"].lstrip("/")
             content["board_link"] = (f'<p class="cl-alt"><a href="{content["board_pdf_href"]}" target="_blank" rel="noopener">'
                                      f'{content["cl_board"]}</a></p>') if board.is_file() else ""
+            book = BOOKING_URL[lang]
+            content["book_btn"] = (f'<a class="btn btn-primary cl-book" href="{book}" target="_blank" rel="noopener">'
+                                   f'{content["cl_book"]}</a>') if book else ""
+            content["form_lead"] = f'<p class="cl-form-lead">{content["cl_form_lead"]}</p>' if book else ""
+            content["lg_priv_p"] = content["lg_priv_p"] + (content["lg_priv_book"] if book else "")
             # The second proof: one sentence in the home Proof block; /proof/ shows the full estimate section instead.
             content["proof_second"] = f'<p class="note">{content["ps_line"]}</p>' if page == "home" else ""
             content["jsonld"] = structured_data(content, page)
