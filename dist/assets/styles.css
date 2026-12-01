@@ -690,3 +690,5 @@ html:not(.no-js) .contact-form:not(.open) { display: none; }
 .card-span .modules h4 { font-size: 0.98rem; margin-bottom: 6px; }
 .card-span .modules p { columns: auto; font-size: 0.95rem; }
 @media (min-width: 881px) { .card-span .modules { columns: 2; column-gap: 56px; } }
+/* The right column starts at a chosen block, so the split does not depend on text length or language. */
+@media (min-width: 881px) { .card-span .modules > .col-break { break-before: column; } }
