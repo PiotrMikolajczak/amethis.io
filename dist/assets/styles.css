@@ -684,7 +684,7 @@ html:not(.no-js) .contact-form:not(.open) { display: none; }
 
 /* Direction (2026-12-01): one wide card split into blocks with sub-headings and no icons. The blocks flow
    in two columns aligned with the grid above, top to bottom, so the reading order follows the path. */
-.card-span p.lead-in { columns: auto; }
+.card-span p.lead-in { columns: auto; max-width: 46em; }
 .card-span .modules { display: block; margin-top: 24px; padding-top: 24px; }
 .card-span .modules > div { break-inside: avoid; padding-bottom: 24px; }
 .card-span .modules h4 { font-size: 0.98rem; margin-bottom: 6px; }
