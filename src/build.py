@@ -1041,12 +1041,14 @@ def main() -> None:
     dist = ROOT / "dist"
     # Content hash in the stylesheet URL, so a browser never pairs new HTML with a cached old stylesheet.
     css_v = hashlib.sha256((dist / "assets" / "styles.css").read_bytes()).hexdigest()[:10]
+    # The icons change together, so one content hash is enough; browsers cache favicons far longer than pages.
+    icon_v = hashlib.sha256((dist / "assets" / "favicon.svg").read_bytes()).hexdigest()[:10]
     widget_v = hashlib.sha256((dist / "assets" / "simplyforms-widget.js").read_bytes()).hexdigest()[:10]
     for lang, base, pages in (("en", EN, PAGE_EN), ("pl", PL, PAGE_PL)):
         prefix = "/" if lang == "en" else "/pl/"
         for page, (slug, blocks, promote) in PAGES.items():
             content = {**base, **pages[page]}
-            content.update(lp=prefix, css_v=css_v, form_action=FORM_ENDPOINT, form_challenge=FORM_CHALLENGE,
+            content.update(lp=prefix, css_v=css_v, icon_v=icon_v, form_action=FORM_ENDPOINT, form_challenge=FORM_CHALLENGE,
                            form_widget=f"/assets/simplyforms-widget.js?v={widget_v}", imprint=imprint(lang), lg_op_p=imprint(lang),
                            canonical=f"{SITE}{prefix}{slug}", url_en=f"{SITE}/{slug}", url_pl=f"{SITE}/pl/{slug}",
                            href_en=f"/{slug}", href_pl=f"/pl/{slug}")
