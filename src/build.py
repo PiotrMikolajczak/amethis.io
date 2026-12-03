@@ -30,8 +30,9 @@ FORM_CHALLENGE = f"https://api.simplyforms.app/sf/challenge?form_id={FORM_ID}"
 EN = {
     "lang": "en", "og_locale": "en_GB", "base": "", "home": "/", "canonical": "https://amethis.io/",
     "href_en": "/", "href_pl": "/pl/", "cur_en": "true", "cur_pl": "false",
-    "meta_title": "Amethis – your organisation's digital representation, built and run",
-    "meta_desc": "A governed operations platform: your requirements become applications, data, processes and integrations, and AI agents support your people – on your own servers or cloud.",
+    "meta_title": "Process automation and AI agents, on-premise | Amethis",
+    "og_title": "Amethis – your organisation's digital representation, built and run",
+    "meta_desc": "A governed operations platform: business process automation, applications, integrations and AI agents that support your people – on your own servers or cloud.",
     "skip": "Skip to content", "lang_label": "Language",
     "nav_how": "How it works", "nav_control": "People & agents", "nav_path": "Getting started",
     "nav_trust": "Trust", "nav_partners": "Partners", "nav_cta": "Contact",
@@ -390,8 +391,9 @@ PL = dict(EN)
 PL.update({
     "lang": "pl", "og_locale": "pl_PL", "base": "../", "home": "/pl/", "canonical": "https://amethis.io/pl/",
     "cur_en": "false", "cur_pl": "true",
-    "meta_title": "Amethis – cyfrowa reprezentacja Twojej organizacji, zbudowana i prowadzona",
-    "meta_desc": "Platforma operacyjna pod kontrolą: z Twoich wymagań powstają aplikacje, dane, procesy i integracje, a agenci AI wspierają Twoich ludzi – na Twoich serwerach albo w Twojej chmurze.",
+    "meta_title": "Automatyzacja procesów i agenci AI on-premise | Amethis",
+    "og_title": "Amethis – cyfrowa reprezentacja Twojej organizacji, zbudowana i prowadzona",
+    "meta_desc": "Platforma operacyjna pod kontrolą: automatyzacja procesów biznesowych, aplikacje, integracje i agenci AI wspierający ludzi – na Twoich serwerach albo w chmurze.",
     "skip": "Przejdź do treści", "lang_label": "Język",
     "nav_how": "Jak to działa", "nav_control": "Ludzie i agenci", "nav_path": "Jak zacząć",
     "nav_trust": "Zaufanie", "nav_partners": "Partnerzy", "nav_cta": "Kontakt",
@@ -809,7 +811,7 @@ PAGE_EN = _pages("/", {
     "proof_more": "See the full case and how speed was measured →",
     "trust_more": "Infrastructure, security, data portability and Common Criteria – in detail →",
     "six_more": "Operational awareness: a live operational picture →",
-    "platform_title": "Platform – workflows, data, integrations and AI agents | Amethis",
+    "platform_title": "Workflow, data integration and AI agent platform | Amethis",
     "platform_desc": "Workflows, approvals, integrations, a golden source and AI agents in one platform – new applications in place of Lotus Notes or on-premise SharePoint.",
     "platform_label": "Executable Operating Model", "platform_h1": "What you describe and approve becomes the system.",
     "proof_title": "Proof – a public-sector system implementation in two weeks | Amethis",
@@ -817,7 +819,7 @@ PAGE_EN = _pages("/", {
     "proof_label": "Case study", "trust_label": "Data and AI sovereignty", "gov_label": "Lineage, catalogue and data quality",
     "opaw_label": "A live operational picture on a map", "pricing_label": "Subscription plus usage",
     "proof_desc": "A working implementation of a mission-critical EU public-sector system: 300 pages of requirements, two weeks, accepted by the business. Live map, event workflow, no custom code.",
-    "trust_title": "Trust – on-premise AI, security and portable data | Amethis",
+    "trust_title": "On-premise AI – security and data sovereignty | Amethis",
     "trust_desc": "Runs on your servers, in your own Azure, Google Cloud or AWS, or offline – AI model included. Classification, portable data, software bill of materials, Common Criteria.",
     "own_h": "Your data, your model", "own_p": "Your production data stays in your installation. You choose the language model; replacing it is configuration. We design Amethis so that the description of how your organisation works is changed in your own installation and sealed with its digital signature.",
     "as_h": "Security assurance",
@@ -829,7 +831,7 @@ PAGE_EN = _pages("/", {
     "ct_link": "How people decide and agents support them →",
     "gov_title": "Data governance – lineage, catalogue and data quality | Amethis",
     "gov_desc": "Data governance in every operation: full lineage, data catalogue and glossary, DAMA data quality, classification and GDPR, NIS2 and AI Act registers.",
-    "opaw_title": "Live operational picture and command and control | Amethis",
+    "opaw_title": "Common operational picture, command and control | Amethis",
     "opaw_desc": "For public administration, emergency services and critical infrastructure: events, alerts, trucks, aircraft, ships and drones on one live map, linked to decisions.",
     "pricing_title": "Pricing – platform subscription plus usage | Amethis",
     "pricing_desc": "A platform subscription plus usage measured in completed business operations – not servers or compute units. A fixed annual budget option for the public sector.",
@@ -847,7 +849,7 @@ PAGE_EN = _pages("/", {
     "next_lede": "That is our north star. On the record of every process step we will build measurement and help for every level of the organisation.",
     "next_note": "Everything below is a direction, not functions you can switch on today: the improvement loop, the evaluator and advisor agents, reviews run by an agent, the manufacturing modules and the security and defence capabilities.",
     "nr_more": "What has already been built",
-    "impl_title": "Implementation – one process, then step by step | Amethis",
+    "impl_title": "AI implementation – one process, then step by step | Amethis",
     "impl_desc": "How we design the introduction of Amethis: a simple version first, then one element at a time – with the systems you already have.",
     "impl_label": "Step by step",
     "to_impl": "How we introduce it, step by step",
@@ -861,7 +863,7 @@ PAGE_PL = _pages("/pl/", {
     "proof_more": "Zobacz pełny opis i sposób pomiaru szybkości →",
     "trust_more": "Infrastruktura, bezpieczeństwo, przenośność danych i Common Criteria – w szczegółach →",
     "six_more": "Obraz operacyjny: bieżący obraz sytuacji na mapie →",
-    "platform_title": "Platforma – procesy, dane, integracje i agenci AI | Amethis",
+    "platform_title": "Platforma procesów biznesowych, danych i agentów AI | Amethis",
     "platform_desc": "Obieg spraw, akceptacje, integracje, złote źródło danych i agenci AI w jednej platformie – nowe aplikacje w miejsce Lotus Notes i SharePoint on-premise.",
     "platform_label": "Executable Operating Model", "platform_h1": "To, co opiszesz i zatwierdzisz, staje się systemem.",
     "proof_title": "Dowód – implementacja systemu sektora publicznego w dwa tygodnie | Amethis",
@@ -869,7 +871,7 @@ PAGE_PL = _pages("/pl/", {
     "proof_label": "Studium przypadku", "trust_label": "Suwerenność danych i AI", "gov_label": "Lineage, katalog i jakość danych",
     "opaw_label": "Bieżący obraz sytuacji na mapie", "pricing_label": "Subskrypcja i użycie",
     "proof_desc": "Działająca implementacja krytycznego systemu sektora publicznego UE: 300 stron wymagań, dwa tygodnie, przyjęta przez biznes. Mapa na żywo, obieg zgłoszeń, bez kodu na zamówienie.",
-    "trust_title": "Zaufanie – AI on-premise, bezpieczeństwo i przenośne dane | Amethis",
+    "trust_title": "AI on-premise – bezpieczeństwo i suwerenność danych | Amethis",
     "trust_desc": "Na Twoich serwerach, w Twoim Azure, Google Cloud lub AWS albo w sieci odciętej od internetu – z modelem AI. Klasyfikacja, przenośne dane, SBOM, Common Criteria.",
     "own_h": "Twoje dane, Twój model", "own_p": "Dane produkcyjne zostają w Twojej instalacji. Model językowy wybierasz Ty, a jego wymiana to konfiguracja. Amethis projektujemy tak, by opis pracy Twojej organizacji był zmieniany w Twojej instalacji i zabezpieczany jej cyfrowym podpisem.",
     "as_h": "Zapewnienie bezpieczeństwa",
@@ -881,7 +883,7 @@ PAGE_PL = _pages("/pl/", {
     "ct_link": "Jak ludzie decydują, a agenci ich wspierają →",
     "gov_title": "Zarządzanie danymi – lineage, katalog i jakość danych | Amethis",
     "gov_desc": "Zarządzanie danymi w każdej operacji: pełny lineage, katalog i słownik pojęć, jakość danych wg DAMA, klasyfikacja i rejestry RODO, NIS2 i AI Act.",
-    "opaw_title": "Obraz operacyjny na żywo i command and control | Amethis",
+    "opaw_title": "Wspólny obraz operacyjny i command and control | Amethis",
     "opaw_desc": "Dla administracji, służb i infrastruktury krytycznej: zdarzenia, alerty, ciężarówki, samoloty, statki i drony na jednej mapie na żywo, powiązane z decyzjami.",
     "pricing_title": "Opłaty – subskrypcja platformy i użycie | Amethis",
     "pricing_desc": "Subskrypcja platformy i użycie mierzone w zakończonych operacjach biznesowych, nie w serwerach. Wariant ze stałym budżetem rocznym dla sektora publicznego.",
@@ -899,7 +901,7 @@ PAGE_PL = _pages("/pl/", {
     "next_lede": "To nasz drogowskaz. Na zapisie każdego kroku procesu zbudujemy pomiar i pomoc dla każdego poziomu organizacji.",
     "next_note": "Wszystko poniżej to kierunek, a nie funkcje, które można dziś włączyć: pętla doskonalenia, agenci ewaluator i doradca, przeglądy prowadzone przez agenta, moduły produkcji oraz zdolności dla bezpieczeństwa i obronności.",
     "nr_more": "Co już zostało zbudowane",
-    "impl_title": "Wdrożenie – jeden proces, potem krok po kroku | Amethis",
+    "impl_title": "Wdrożenie AI w organizacji – krok po kroku | Amethis",
     "impl_desc": "Jak projektujemy wdrożenie Amethis: najpierw wersja uproszczona, potem element po elemencie – razem z systemami, które już masz.",
     "impl_label": "Krok po kroku",
     "to_impl": "Jak to wdrażamy, krok po kroku",
@@ -975,10 +977,10 @@ def structured_data(content: dict, page: str) -> str:
     """Schema.org graph: the organisation and product on the home page, a WebPage elsewhere."""
     ld = LD[content["lang"]]
     org = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Amethis", "url": f"{SITE}/",
-           "logo": f"{SITE}/assets/apple-touch-icon.png", "email": "info@amethis.io",
+           "logo": f"{SITE}/assets/icon-512.png", "email": "info@amethis.io",
            "legalName": f"{COMPANY['trade_name']} {COMPANY['owner']}", "vatID": COMPANY["vat_eu"], "areaServed": "EU",
            "knowsAbout": ld["keywords"]}
-    site = {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "Amethis", "url": f"{SITE}/",
+    site = {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "Amethis", "alternateName": "amethis.io", "url": f"{SITE}/",
             "inLanguage": ["en", "pl"], "publisher": {"@id": f"{SITE}/#org"}}
     if page == "home":
         nodes = [org, site, {"@type": "SoftwareApplication", "name": "Amethis", "url": content["canonical"],
@@ -993,7 +995,10 @@ def structured_data(content: dict, page: str) -> str:
     else:
         nodes = [{"@type": "WebPage", "url": content["canonical"], "name": content["meta_title"],
                   "description": content["meta_desc"], "inLanguage": content["lang"],
-                  "isPartOf": {"@id": f"{SITE}/#website"}}]
+                  "isPartOf": {"@id": f"{SITE}/#website"}},
+                 {"@type": "BreadcrumbList", "itemListElement": [
+                     {"@type": "ListItem", "position": 1, "name": "Amethis", "item": f"{SITE}{content['lp']}"},
+                     {"@type": "ListItem", "position": 2, "name": content["meta_title"].removesuffix(" | Amethis")}]}]
     graph = {"@context": "https://schema.org", "@graph": nodes}
     return json.dumps(graph, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
@@ -1059,6 +1064,9 @@ def main() -> None:
             content["lg_priv_p"] = content["lg_priv_p"] + (content["lg_priv_book"] if book else "")
             # The second proof: one sentence in the home Proof block; /proof/ shows the full estimate section instead.
             content["proof_second"] = f'<p class="note">{content["ps_line"]}</p>' if page == "home" else ""
+            # Only the home page has a separate social title; the base value must not leak into sub-pages.
+            if page != "home":
+                content["og_title"] = content["meta_title"]
             content["jsonld"] = structured_data(content, page)
             out = dist / prefix.strip("/") / slug / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
