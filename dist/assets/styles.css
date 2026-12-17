@@ -693,7 +693,7 @@ html:not(.no-js) .contact-form:not(.open) { display: none; }
 /* The right column starts at a chosen block, so the split does not depend on text length or language. */
 @media (min-width: 881px) { .card-span .modules > .col-break { break-before: column; } }
 
-/* /direction/: what Amethis is, stated below the research quote (2026-12-17) */
-#direction-benefits .as-h { font-size: 1.35rem; }
+/* /implementation/: what Amethis is, stated below the research quote (2026-12-17) */
+#impl-transform .as-h { font-size: 1.35rem; }
 .as-lead { margin-top: 10px; max-width: 54rem; color: var(--text-2); line-height: 1.7; }
 .as-lead + .assure { margin-top: 24px; }
